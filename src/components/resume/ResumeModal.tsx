@@ -7,7 +7,6 @@ import {
   Printer,
   Copy,
   Check,
-  Download,
   Mail,
   Phone,
   MapPin,
@@ -71,20 +70,20 @@ Dayananda Sagar University (07/2019 – 07/2023) | Bangalore
   return (
     <AnimatePresence>
       {resumeOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-black/70 backdrop-blur-md overflow-y-auto">
           <motion.div
             initial={{ opacity: 0, scale: 0.94, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 20 }}
-            className="w-full max-w-4xl bg-slate-950/98 border border-indigo-500/30 rounded-3xl shadow-[0_0_50px_rgba(0,0,0,0.9)] overflow-hidden flex flex-col max-h-[92vh] my-auto"
+            className="w-full max-w-4xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-indigo-500/30 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] my-auto"
           >
             {/* Modal Controls Header */}
-            <div className="no-print bg-slate-900/90 px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+            <div className="no-print bg-slate-50 dark:bg-slate-900/90 px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="text-sm font-bold text-white flex items-center gap-2">
+                <span className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   📄 ATS-Formatted Resume
                 </span>
-                <span className="text-xs text-slate-400 font-mono hidden sm:inline">
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-mono hidden sm:inline">
                   (Rakesh Kamble - React.js / TypeScript)
                 </span>
               </div>
@@ -92,12 +91,12 @@ Dayananda Sagar University (07/2019 – 07/2023) | Bangalore
               <div className="flex items-center gap-2">
                 <button
                   onClick={handleCopyText}
-                  className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors"
+                  className="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   {copied ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
-                      <span className="text-emerald-400">Copied!</span>
+                      <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <span className="text-emerald-600 dark:text-emerald-400">Copied!</span>
                     </>
                   ) : (
                     <>
@@ -109,7 +108,7 @@ Dayananda Sagar University (07/2019 – 07/2023) | Bangalore
 
                 <button
                   onClick={handlePrint}
-                  className="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md transition-colors"
+                  className="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Print / PDF</span>
@@ -120,7 +119,7 @@ Dayananda Sagar University (07/2019 – 07/2023) | Bangalore
                     sounds.playClick();
                     setResumeOpen(false);
                   }}
-                  className="p-1.5 rounded-xl bg-slate-800 text-slate-400 hover:text-white transition-colors"
+                  className="p-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -128,32 +127,32 @@ Dayananda Sagar University (07/2019 – 07/2023) | Bangalore
             </div>
 
             {/* Printable Resume Sheet */}
-            <div className="flex-1 p-6 sm:p-10 overflow-y-auto bg-slate-900/30 text-slate-200 text-xs sm:text-sm font-sans space-y-6">
+            <div className="flex-1 p-6 sm:p-10 overflow-y-auto bg-white dark:bg-slate-900/30 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-sans space-y-6">
               {/* Header */}
-              <div className="text-center pb-6 border-b border-slate-800">
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <div className="text-center pb-6 border-b border-slate-200 dark:border-slate-800">
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                   {PORTFOLIO_DATA.personal.name}
                 </h1>
-                <p className="text-sm font-semibold text-cyan-300 mt-1 font-mono">
+                <p className="text-sm font-semibold text-indigo-600 dark:text-cyan-300 mt-1 font-mono">
                   {PORTFOLIO_DATA.personal.role}
                 </p>
 
-                <div className="flex flex-wrap items-center justify-center gap-3 mt-3 text-xs text-slate-400 font-mono">
+                <div className="flex flex-wrap items-center justify-center gap-3 mt-3 text-xs text-slate-600 dark:text-slate-400 font-mono">
                   <a
                     href={`mailto:${PORTFOLIO_DATA.personal.email}`}
-                    className="flex items-center gap-1 text-slate-300 hover:underline"
+                    className="flex items-center gap-1 text-slate-700 dark:text-slate-300 hover:underline"
                   >
-                    <Mail className="w-3.5 h-3.5 text-indigo-400" />
+                    <Mail className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                     {PORTFOLIO_DATA.personal.email}
                   </a>
                   <span>•</span>
                   <span className="flex items-center gap-1">
-                    <Phone className="w-3.5 h-3.5 text-indigo-400" />
+                    <Phone className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                     {PORTFOLIO_DATA.personal.phone}
                   </span>
                   <span>•</span>
                   <span className="flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-indigo-400" />
+                    <MapPin className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                     {PORTFOLIO_DATA.personal.location}
                   </span>
                   <span>•</span>
@@ -161,7 +160,7 @@ Dayananda Sagar University (07/2019 – 07/2023) | Bangalore
                     href={PORTFOLIO_DATA.personal.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-1 text-indigo-400 hover:underline"
+                    className="flex items-center gap-1 text-indigo-600 dark:text-indigo-400 hover:underline"
                   >
                     <LinkedinIcon className="w-3.5 h-3.5" />
                     LinkedIn Profile
@@ -171,106 +170,84 @@ Dayananda Sagar University (07/2019 – 07/2023) | Bangalore
 
               {/* Summary */}
               <div>
-                <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-400 border-b border-slate-800 pb-1 mb-2">
+                <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-1 mb-2">
                   Professional Summary
                 </h2>
-                <p className="text-slate-300 leading-relaxed text-xs sm:text-sm">
+                <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-xs sm:text-sm">
                   {PORTFOLIO_DATA.personal.bio}
                 </p>
               </div>
 
               {/* Technical Skills */}
               <div>
-                <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-400 border-b border-slate-800 pb-1 mb-2">
+                <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-1 mb-2">
                   Technical Skills
                 </h2>
-                <div className="space-y-1.5 text-xs text-slate-300">
+                <div className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
                   <p>
-                    <strong className="text-white">Frontend:</strong> React.js, Next.js (App Router), TypeScript, JavaScript (ES6+), HTML5, CSS3
+                    <strong className="text-slate-900 dark:text-white">Frontend:</strong> React.js, Next.js (App Router), TypeScript, JavaScript (ES6+), HTML5, CSS3
                   </p>
                   <p>
-                    <strong className="text-white">State Management:</strong> Redux Toolkit, RTK Query, React Context API
+                    <strong className="text-slate-900 dark:text-white">State Management:</strong> Redux Toolkit, RTK Query, React Context API
                   </p>
                   <p>
-                    <strong className="text-white">Styling &amp; UI:</strong> Tailwind CSS, SCSS, Material UI, Framer Motion, Glassmorphism
+                    <strong className="text-slate-900 dark:text-white">Styling &amp; UI:</strong> Tailwind CSS, SCSS, Material UI, Framer Motion, Glassmorphism
                   </p>
                   <p>
-                    <strong className="text-white">API &amp; Data Handling:</strong> REST APIs, Axios, Fetch API, Streaming APIs (ReadableStream), JSON, Async/Await
+                    <strong className="text-slate-900 dark:text-white">API &amp; Data Handling:</strong> REST APIs, Axios, Fetch API, Streaming APIs (ReadableStream), JSON, Async/Await
                   </p>
                   <p>
-                    <strong className="text-white">Performance Optimization:</strong> Code Splitting, Lazy Loading, Memoization (React.memo, useMemo, useCallback), Virtualized Lists, Debouncing &amp; Throttling
+                    <strong className="text-slate-900 dark:text-white">Performance:</strong> Code Splitting, Lazy Loading, React.memo, useMemo, useCallback, Virtualized Lists
                   </p>
                   <p>
-                    <strong className="text-white">Architecture &amp; Best Practices:</strong> Component-Based Architecture, Reusable Components, Clean Code, RBAC
-                  </p>
-                  <p>
-                    <strong className="text-white">Tools &amp; Cloud:</strong> Git, GitHub, Azure DevOps, Azure App Service, CI/CD Pipelines, Postman, Figma, VS Code
-                  </p>
-                  <p>
-                    <strong className="text-white">AI &amp; Advanced:</strong> Generative AI Integration, AI Chat Interfaces, Prompt Engineering, Document Summarization
-                  </p>
-                  <p>
-                    <strong className="text-white">Testing &amp; Accessibility:</strong> Unit Testing, Jest, React Testing Library (RTL), WCAG 2.1 AA Compliance
+                    <strong className="text-slate-900 dark:text-white">Cloud &amp; Tooling:</strong> Azure App Service, CI/CD, Git, GitHub, Postman, Figma, Jest, RTL
                   </p>
                 </div>
               </div>
 
               {/* Experience */}
               <div>
-                <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-400 border-b border-slate-800 pb-1 mb-3">
+                <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-1 mb-3">
                   Professional Experience
                 </h2>
                 {PORTFOLIO_DATA.experience.map((exp, idx) => (
-                  <div key={idx} className="space-y-2">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between">
-                      <div>
-                        <span className="font-bold text-white text-sm sm:text-base">{exp.company}</span>
-                        <span className="text-slate-400 text-xs sm:text-sm"> — {exp.role}</span>
+                  <div key={idx} className="space-y-2 mb-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs sm:text-sm">
+                      <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                        <Building2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                        {exp.company} — <span className="text-indigo-600 dark:text-cyan-300 font-semibold">{exp.role}</span>
                       </div>
-                      <span className="text-xs font-mono text-cyan-400">
+                      <span className="font-mono text-slate-500 dark:text-slate-400 text-xs">
                         {exp.period} | {exp.location}
                       </span>
                     </div>
 
-                    <div className="space-y-1.5 pl-2">
-                      <div className="font-semibold text-xs text-indigo-300 mt-2">
-                        Enterprise Role-Based Management Platform (5,000+ Users):
-                      </div>
-                      <ul className="list-disc list-inside space-y-1 text-xs text-slate-300 leading-relaxed">
-                        <li>Developed a scalable enterprise web application supporting user management, approvals, inquiries, and workflows for 5,000+ users.</li>
-                        <li>Implemented Role-Based Access Control (RBAC) with dynamic UI rendering for secure permission-driven access.</li>
-                        <li>Built authentication flows including login, OTP validation, and session handling for protected routes.</li>
-                        <li>Developed large file upload functionality (up to 2GB) using optimized API chunking and progress tracking.</li>
-                        <li>Reduced bundle size by 40% and optimized rendering using code splitting, lazy loading, and memoization.</li>
-                        <li>Integrated REST APIs with state management using Redux Toolkit, caching, and optimistic UI updates.</li>
-                      </ul>
-
-                      <div className="font-semibold text-xs text-indigo-300 mt-3">
-                        AI-Powered Chat &amp; Admin Analytics Platform (3,000+ Users):
-                      </div>
-                      <ul className="list-disc list-inside space-y-1 text-xs text-slate-300 leading-relaxed">
-                        <li>Built a real-time ChatGPT-like streaming chat platform used by 3,000+ users with token-by-token response rendering via Fetch ReadableStream.</li>
-                        <li>Implemented document upload supporting files up to 500MB with progress tracking and summarization workflows.</li>
-                        <li>Created an admin analytics dashboard to monitor token usage, user behavior, and system performance metrics in real time.</li>
-                        <li>Wrote unit tests for reusable components and streaming functions using Jest and React Testing Library (RTL).</li>
-                      </ul>
-                    </div>
+                    <ul className="list-disc list-inside space-y-1 text-xs text-slate-700 dark:text-slate-300 pl-1 leading-relaxed">
+                      {exp.achievements.map((ach, aIdx) => (
+                        <li key={aIdx}>{ach}</li>
+                      ))}
+                    </ul>
                   </div>
                 ))}
               </div>
 
               {/* Education */}
               <div>
-                <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-400 border-b border-slate-800 pb-1 mb-2">
+                <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-1 mb-2">
                   Education
                 </h2>
                 {PORTFOLIO_DATA.education.map((edu, idx) => (
-                  <div key={idx} className="flex flex-col sm:flex-row sm:items-center justify-between text-xs">
+                  <div key={idx} className="flex flex-col sm:flex-row sm:items-center justify-between text-xs sm:text-sm">
                     <div>
-                      <strong className="text-white">{edu.degree}</strong>
-                      <span className="text-slate-400"> — {edu.institution}</span>
+                      <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                        <GraduationCap className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
+                        {edu.degree}
+                      </div>
+                      <div className="text-slate-600 dark:text-slate-400 text-xs">{edu.institution}</div>
                     </div>
-                    <span className="text-slate-400 font-mono">{edu.period} | {edu.location}</span>
+                    <span className="font-mono text-slate-500 dark:text-slate-400 text-xs mt-1 sm:mt-0">
+                      {edu.period} | {edu.location}
+                    </span>
                   </div>
                 ))}
               </div>

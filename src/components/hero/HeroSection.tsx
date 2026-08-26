@@ -22,6 +22,7 @@ import MagneticButton from "../ui/MagneticButton";
 import { usePortfolioTheme } from "../ui/ThemeContext";
 import TechSolarSystem from "./TechSolarSystem";
 import AnimatedCounter from "../ui/AnimatedCounter";
+import { TechIcon } from "../ui/TechIcon";
 
 export default function HeroSection() {
   const { setTerminalOpen, setResumeOpen } = usePortfolioTheme();
@@ -73,12 +74,12 @@ export default function HeroSection() {
       className="relative min-h-screen pt-28 pb-20 flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
       {/* Ambient glowing radial orbs */}
-      <div className="ambient-glow w-[550px] h-[550px] bg-indigo-600 top-1/4 -left-32" />
-      <div className="ambient-glow w-[480px] h-[480px] bg-cyan-600 top-1/3 -right-24" />
-      <div className="ambient-glow w-[400px] h-[400px] bg-purple-600 bottom-10 left-1/3" />
+      <div className="ambient-glow w-[550px] h-[550px] bg-indigo-500/30 dark:bg-indigo-600 top-1/4 -left-32" />
+      <div className="ambient-glow w-[480px] h-[480px] bg-cyan-500/30 dark:bg-cyan-600 top-1/3 -right-24" />
+      <div className="ambient-glow w-[400px] h-[400px] bg-purple-500/30 dark:bg-purple-600 bottom-10 left-1/3" />
 
       {/* Grid Pattern */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
+      <div className="absolute inset-0 bg-grid-pattern opacity-50 pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto w-full">
         {/* Availability Badge */}
@@ -87,16 +88,16 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: -15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900/90 border border-indigo-500/30 text-xs font-mono text-indigo-300 shadow-[0_0_20px_rgba(99,102,241,0.25)] backdrop-blur-md"
+            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-100 dark:bg-slate-900/90 border border-slate-300 dark:border-indigo-500/30 text-xs font-mono text-slate-800 dark:text-indigo-300 shadow-sm dark:shadow-[0_0_20px_rgba(99,102,241,0.25)] backdrop-blur-md"
           >
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600 dark:bg-emerald-500" />
             </span>
-            <span>{PORTFOLIO_DATA.personal.status}</span>
-            <span className="text-slate-500">•</span>
-            <span className="flex items-center gap-1 text-slate-400">
-              <MapPin className="w-3 h-3 text-cyan-400" /> Bangalore, India
+            <span className="font-medium">{PORTFOLIO_DATA.personal.status}</span>
+            <span className="text-slate-400 dark:text-slate-500">•</span>
+            <span className="flex items-center gap-1 text-slate-700 dark:text-slate-400 font-medium">
+              <MapPin className="w-3 h-3 text-indigo-600 dark:text-cyan-400" /> Bangalore, India
             </span>
           </motion.div>
         </div>
@@ -109,7 +110,7 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white"
+              className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-slate-950 dark:text-white"
             >
               Hi, I&apos;m{" "}
               <span className="text-gradient bg-clip-text text-transparent">
@@ -124,18 +125,18 @@ export default function HeroSection() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="h-12 sm:h-16 flex items-center justify-center lg:justify-start my-2"
             >
-              <span className="text-xl sm:text-3xl md:text-4xl font-semibold font-mono text-cyan-300">
+              <span className="text-xl sm:text-3xl md:text-4xl font-bold font-mono text-indigo-700 dark:text-cyan-300">
                 {displayText}
-                <span className="inline-block w-2.5 h-6 sm:h-8 ml-1 bg-indigo-400 animate-pulse align-middle" />
+                <span className="inline-block w-2.5 h-6 sm:h-8 ml-1 bg-indigo-600 dark:bg-indigo-400 animate-pulse align-middle" />
               </span>
             </motion.div>
 
-            {/* Bio */}
+            {/* Bio with high contrast text in light and dark mode */}
             <motion.p
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed mt-2 mb-8"
+              className="text-slate-700 dark:text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed mt-2 mb-8 font-normal"
             >
               {PORTFOLIO_DATA.personal.bio}
             </motion.p>
@@ -153,9 +154,9 @@ export default function HeroSection() {
                   const el = document.getElementById("demos");
                   if (el) el.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="text-sm sm:text-base px-6 py-3 shadow-[0_0_25px_rgba(99,102,241,0.5)]"
+                className="text-sm sm:text-base px-6 py-3 shadow-md dark:shadow-[0_0_25px_rgba(99,102,241,0.4)]"
               >
-                <Sparkles className="w-4 h-4 mr-2 text-cyan-300" />
+                <Sparkles className="w-4 h-4 mr-2 text-cyan-200" />
                 Explore Live Demos
                 <ArrowRight className="w-4 h-4 ml-2" />
               </MagneticButton>
@@ -167,7 +168,7 @@ export default function HeroSection() {
                 }}
                 className="text-sm sm:text-base px-6 py-3"
               >
-                <FileDown className="w-4 h-4 mr-2 text-indigo-400" />
+                <FileDown className="w-4 h-4 mr-2 text-indigo-600 dark:text-indigo-400" />
                 View ATS Resume
               </MagneticButton>
 
@@ -178,7 +179,7 @@ export default function HeroSection() {
                 }}
                 className="text-sm sm:text-base px-5 py-3 font-mono"
               >
-                <Terminal className="w-4 h-4 mr-2 text-cyan-400" />
+                <Terminal className="w-4 h-4 mr-2 text-indigo-600 dark:text-cyan-400" />
                 &gt;_ CLI Mode
               </MagneticButton>
             </motion.div>
@@ -188,28 +189,28 @@ export default function HeroSection() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.5 }}
-              className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs font-mono text-slate-400"
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs font-mono text-slate-700 dark:text-slate-400"
             >
               <a
                 href={`mailto:${PORTFOLIO_DATA.personal.email}`}
-                className="flex items-center gap-1.5 hover:text-cyan-300 transition-colors"
+                className="flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-cyan-300 transition-colors font-medium"
               >
-                <Mail className="w-3.5 h-3.5 text-indigo-400" />
+                <Mail className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                 {PORTFOLIO_DATA.personal.email}
               </a>
-              <span className="text-slate-700 hidden sm:inline">•</span>
+              <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">•</span>
               <a
                 href={PORTFOLIO_DATA.personal.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 hover:text-cyan-300 transition-colors"
+                className="flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-cyan-300 transition-colors font-medium"
               >
-                <LinkedinIcon className="w-3.5 h-3.5 text-indigo-400" />
+                <LinkedinIcon className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                 LinkedIn Profile
               </a>
-              <span className="text-slate-700 hidden sm:inline">•</span>
-              <span className="flex items-center gap-1.5 text-slate-400">
-                <Phone className="w-3.5 h-3.5 text-indigo-400" />
+              <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">•</span>
+              <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-400 font-medium">
+                <Phone className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                 {PORTFOLIO_DATA.personal.phone}
               </span>
             </motion.div>
@@ -226,7 +227,7 @@ export default function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Key Highlight Stats Grid (Clean, Crisp, Solid Numbers) */}
+        {/* Key Highlight Stats Grid (High contrast numbers in both Light & Dark modes) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -236,14 +237,14 @@ export default function HeroSection() {
           {PORTFOLIO_DATA.stats.map((stat, idx) => (
             <div
               key={idx}
-              className="glass-panel p-3.5 sm:p-4 rounded-2xl flex flex-col justify-between border border-slate-800/80 hover:border-indigo-500/40 transition-all hover:-translate-y-0.5"
+              className="glass-panel p-3.5 sm:p-4 rounded-2xl flex flex-col justify-between transition-all hover:-translate-y-0.5"
             >
-              <div className="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-br from-white via-slate-100 to-indigo-300 font-mono">
+              <div className="text-2xl sm:text-3xl font-extrabold text-indigo-700 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-br dark:from-white dark:via-slate-100 dark:to-indigo-300 font-mono">
                 <AnimatedCounter value={stat.value} duration={1400} />
               </div>
               <div className="mt-1">
-                <div className="text-xs font-semibold text-slate-200">{stat.label}</div>
-                <div className="text-[10px] text-slate-400 font-mono mt-0.5 truncate">
+                <div className="text-xs font-bold text-slate-900 dark:text-slate-200">{stat.label}</div>
+                <div className="text-[10px] text-slate-600 dark:text-slate-400 font-mono mt-0.5 truncate font-medium">
                   {stat.sub}
                 </div>
               </div>
@@ -252,23 +253,30 @@ export default function HeroSection() {
         </motion.div>
       </div>
 
-      {/* Floating feature pills */}
+      {/* Floating feature pills with tech icons */}
       <div className="w-full max-w-5xl mt-12 flex flex-wrap items-center justify-center gap-2.5 z-10">
         {[
-          { label: "Token-by-Token Streaming", icon: Bot, color: "text-cyan-400" },
-          { label: "Fine-Grained RBAC & Dynamic UI", icon: ShieldCheck, color: "text-indigo-400" },
-          { label: "2GB Chunked Resumable Uploads", icon: Zap, color: "text-amber-400" },
-          { label: "Redux Toolkit & RTK Query", icon: Activity, color: "text-purple-400" },
-          { label: "WCAG 2.1 AA Compliant Systems", icon: Layers, color: "text-emerald-400" },
+          { label: "Token-by-Token Streaming", icon: Bot, tech: "openai", color: "text-cyan-700 dark:text-cyan-400" },
+          { label: "Fine-Grained RBAC & Dynamic UI", icon: ShieldCheck, tech: null, color: "text-indigo-700 dark:text-indigo-400" },
+          { label: "2GB Chunked Resumable Uploads", icon: Zap, tech: null, color: "text-amber-700 dark:text-amber-400" },
+          { label: "Redux Toolkit & RTK Query", icon: Activity, tech: "redux", color: "text-purple-700 dark:text-purple-400" },
+          { label: "WCAG 2.1 AA Compliant Systems", icon: Layers, tech: "wcag", color: "text-emerald-700 dark:text-emerald-400" },
+          { label: "Next.js App Router", icon: Layers, tech: "next.js", color: "text-slate-700 dark:text-slate-300" },
+          { label: "TypeScript Strict Mode", icon: Layers, tech: "typescript", color: "text-blue-700 dark:text-blue-400" },
+          { label: "Framer Motion Animations", icon: Layers, tech: "framer", color: "text-indigo-700 dark:text-indigo-400" },
         ].map((item, idx) => {
           const Icon = item.icon;
           return (
             <div
               key={idx}
-              className="glass-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-300 flex items-center gap-2 border border-slate-800 hover:border-slate-700 transition-colors"
+              className="glass-pill px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition-colors shadow-sm"
             >
-              <Icon className={`w-3.5 h-3.5 ${item.color}`} />
-              <span>{item.label}</span>
+              {item.tech ? (
+                <TechIcon name={item.tech} className="w-3.5 h-3.5 shrink-0" />
+              ) : (
+                <Icon className={`w-3.5 h-3.5 ${item.color}`} />
+              )}
+              <span className="text-slate-800 dark:text-slate-200">{item.label}</span>
             </div>
           );
         })}

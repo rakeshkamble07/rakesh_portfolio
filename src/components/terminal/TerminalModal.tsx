@@ -20,6 +20,8 @@ export default function TerminalModal() {
     setTerminalOpen,
     setResumeOpen,
     setTheme,
+    setMode,
+    toggleMode,
     toggleSound,
     soundEnabled,
   } = usePortfolioTheme();
@@ -84,6 +86,7 @@ export default function TerminalModal() {
               <div><span className="text-indigo-400 font-bold">contact</span> - Email, LinkedIn, phone details</div>
               <div><span className="text-indigo-400 font-bold">hire</span> - Why hire Rakesh Kamble</div>
               <div><span className="text-indigo-400 font-bold">resume</span> - Open interactive ATS resume</div>
+              <div><span className="text-indigo-400 font-bold">mode &lt;dark|light&gt;</span> - Switch light / dark mode</div>
               <div><span className="text-indigo-400 font-bold">theme &lt;name&gt;</span> - nebula | emerald | cyan | sunset</div>
               <div><span className="text-indigo-400 font-bold">sound &lt;toggle&gt;</span> - toggle audio synthesis</div>
               <div><span className="text-indigo-400 font-bold">clear</span> - Clear terminal screen</div>
@@ -193,7 +196,7 @@ export default function TerminalModal() {
         output = (
           <div className="p-3 rounded-lg bg-indigo-950/40 border border-indigo-500/40 text-xs space-y-1.5 text-slate-200">
             <p className="text-cyan-300 font-bold">✨ Why hire Rakesh Kamble?</p>
-            <p>• 2.5+ years building scalable React &amp; TypeScript systems for 5,000+ active enterprise users.</p>
+            <p>• {PORTFOLIO_DATA.personal.yearsOfExp} years building scalable React &amp; TypeScript systems for 5,000+ active enterprise users.</p>
             <p>• Proven expertise in AI token streaming (ReadableStream) and complex RBAC architecture.</p>
             <p>• Immediate impact in modern frontend stacks: Next.js, Redux Toolkit, Tailwind CSS, Jest/RTL.</p>
             <p className="text-indigo-400 font-semibold pt-1">
@@ -207,6 +210,16 @@ export default function TerminalModal() {
       case "cv":
         setResumeOpen(true);
         output = <p className="text-emerald-400">Opening printable ATS-formatted resume modal...</p>;
+        break;
+
+      case "mode":
+        if (args[0] === "light" || args[0] === "dark") {
+          setMode(args[0]);
+          output = <p className="text-emerald-400">Theme mode switched to: {args[0]}</p>;
+        } else {
+          toggleMode();
+          output = <p className="text-emerald-400">Theme mode toggled.</p>;
+        }
         break;
 
       case "theme":

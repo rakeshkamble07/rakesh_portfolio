@@ -26,7 +26,7 @@ interface Meteor {
 
 export default function ParticleCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const { theme } = usePortfolioTheme();
+  const { theme, mode } = usePortfolioTheme();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -39,10 +39,10 @@ export default function ParticleCanvas() {
     let height = (canvas.height = window.innerHeight);
 
     const particles: Particle[] = [];
-    const particleCount = Math.min(Math.floor((width * height) / 13000), 80);
+    const particleCount = Math.min(Math.floor((width * height) / 14000), 75);
 
     const meteors: Meteor[] = [];
-    const meteorCount = 3;
+    const meteorCount = mode === "dark" ? 3 : 1;
 
     const mouse = {
       x: -1000,
@@ -50,10 +50,11 @@ export default function ParticleCanvas() {
       radius: 130,
     };
 
+    const isLight = mode === "light";
     const themeHue = theme === "emerald" ? 155 : theme === "cyan" ? 190 : theme === "sunset" ? 25 : 235;
 
     for (let i = 0; i < particleCount; i++) {
-      const radius = Math.random() * 1.8 + 0.8;
+      const radius = Math.random() * 1.8 + (isLight ? 1.2 : 0.8);
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -61,7 +62,7 @@ export default function ParticleCanvas() {
         vy: (Math.random() - 0.5) * 0.35,
         radius: radius,
         baseRadius: radius,
-        alpha: Math.random() * 0.5 + 0.25,
+        alpha: isLight ? Math.random() * 0.35 + 0.2 : Math.random() * 0.5 + 0.25,
         hue: themeHue,
       });
     }
@@ -71,8 +72,8 @@ export default function ParticleCanvas() {
       y: Math.random() * (height / 2),
       length: Math.random() * 80 + 50,
       speed: Math.random() * 6 + 7,
-      angle: Math.PI / 4, // 45 deg diagonal streak
-      alpha: 1,
+      angle: Math.PI / 4,
+      alpha: isLight ? 0.6 : 1,
       active: true,
     });
 
@@ -111,9 +112,12 @@ export default function ParticleCanvas() {
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < 130) {
-            const alpha = (1 - dist / 130) * 0.16;
+            const alphaFactor = isLight ? 0.12 : 0.16;
+            const alpha = (1 - dist / 130) * alphaFactor;
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(99, 102, 241, ${alpha})`;
+            ctx.strokeStyle = isLight
+              ? `rgba(79, 70, 229, ${alpha})`
+              : `rgba(99, 102, 241, ${alpha})`;
             ctx.lineWidth = 0.75;
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
@@ -135,7 +139,7 @@ export default function ParticleCanvas() {
           const angle = Math.atan2(dy, dx);
           p.x -= Math.cos(angle) * force * 1.3;
           p.y -= Math.sin(angle) * force * 1.3;
-          p.radius = p.baseRadius * 1.6;
+          p.radius = p.baseRadius * 1.5;
         } else {
           p.radius = p.baseRadius;
         }
@@ -150,9 +154,17 @@ export default function ParticleCanvas() {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${p.hue}, 85%, 65%, ${p.alpha})`;
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = `hsla(${p.hue}, 90%, 60%, 0.4)`;
+        
+        if (isLight) {
+          ctx.fillStyle = `hsla(${p.hue}, 70%, 45%, ${p.alpha})`;
+          ctx.shadowBlur = 4;
+          ctx.shadowColor = `hsla(${p.hue}, 70%, 45%, 0.25)`;
+        } else {
+          ctx.fillStyle = `hsla(${p.hue}, 85%, 65%, ${p.alpha})`;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = `hsla(${p.hue}, 90%, 60%, 0.4)`;
+        }
+        
         ctx.fill();
         ctx.shadowBlur = 0;
       }
@@ -166,12 +178,17 @@ export default function ParticleCanvas() {
         const tailY = m.y - Math.sin(m.angle) * m.length;
 
         const gradient = ctx.createLinearGradient(tailX, tailY, m.x, m.y);
-        gradient.addColorStop(0, "rgba(99, 102, 241, 0)");
-        gradient.addColorStop(1, `rgba(6, 182, 212, ${m.alpha})`);
+        if (isLight) {
+          gradient.addColorStop(0, "rgba(79, 70, 229, 0)");
+          gradient.addColorStop(1, `rgba(8, 145, 178, ${m.alpha * 0.7})`);
+        } else {
+          gradient.addColorStop(0, "rgba(99, 102, 241, 0)");
+          gradient.addColorStop(1, `rgba(6, 182, 212, ${m.alpha})`);
+        }
 
         ctx.beginPath();
         ctx.strokeStyle = gradient;
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = isLight ? 1.2 : 1.5;
         ctx.moveTo(tailX, tailY);
         ctx.lineTo(m.x, m.y);
         ctx.stroke();
@@ -187,7 +204,7 @@ export default function ParticleCanvas() {
             m.active = false;
             setTimeout(() => {
               Object.assign(m, createMeteor());
-            }, Math.random() * 3500 + 1500);
+            }, Math.random() * 4000 + 2000);
           }
         }
       }
@@ -203,12 +220,14 @@ export default function ParticleCanvas() {
       document.removeEventListener("mouseleave", handleMouseLeave);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [theme]);
+  }, [theme, mode]);
 
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-none fixed inset-0 z-0 opacity-60"
+      className={`pointer-events-none fixed inset-0 z-0 transition-opacity duration-500 ${
+        mode === "light" ? "opacity-45" : "opacity-60"
+      }`}
       aria-hidden="true"
     />
   );

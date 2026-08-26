@@ -1,11 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
 import {
   Briefcase,
   Sparkles,
-  Mail,
   Phone,
   FileDown,
   Calendar,
@@ -14,9 +12,7 @@ import {
   Clock,
   Send,
   Zap,
-  ShieldCheck,
   Building,
-  GraduationCap,
 } from "lucide-react";
 import { LinkedinIcon } from "../ui/Icons";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
@@ -45,20 +41,19 @@ export default function RecruiterCheatSheet() {
     <section id="recruiter-hub" className="relative py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* Container with SpotlightCard */}
       <SpotlightCard
-        spotlightColor="rgba(99, 102, 241, 0.3)"
-        className="border-indigo-500/40 bg-slate-950/90 shadow-[0_0_50px_rgba(99,102,241,0.15)] rounded-3xl p-6 sm:p-10"
+        className="rounded-3xl p-6 sm:p-10"
       >
         {/* Top Header Badge */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-800">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-200 dark:border-slate-800">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-cyan-500/10 border border-indigo-200 dark:border-cyan-500/30 text-indigo-700 dark:text-cyan-400 text-xs font-mono mb-2">
               <Sparkles className="w-3.5 h-3.5" />
               <span>30-Second Recruiter &amp; Hiring Manager Fast-Track</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
               Candidate Executive Summary
             </h2>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
               Everything hiring teams need to evaluate Rakesh Kamble for Senior / Mid Frontend positions in 30 seconds.
             </p>
           </div>
@@ -68,7 +63,7 @@ export default function RecruiterCheatSheet() {
             <a
               href={fastTrackMailto}
               onClick={() => sounds.playChime()}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white text-xs font-bold shadow-[0_0_20px_rgba(99,102,241,0.4)] transition-all cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white text-xs font-bold shadow-md dark:shadow-[0_0_20px_rgba(99,102,241,0.4)] transition-all cursor-pointer"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Schedule Interview (1-Click)</span>
@@ -79,9 +74,9 @@ export default function RecruiterCheatSheet() {
                 sounds.playClick();
                 setResumeOpen(true);
               }}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold transition-all cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold transition-all cursor-pointer shadow-sm"
             >
-              <FileDown className="w-3.5 h-3.5 text-indigo-400" />
+              <FileDown className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
               <span>ATS PDF Resume</span>
             </button>
           </div>
@@ -90,110 +85,110 @@ export default function RecruiterCheatSheet() {
         {/* 3-Column Recruiter Matrix */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Column 1: Core Profile & Target Roles */}
-          <div className="bg-slate-900/60 p-5 rounded-2xl border border-slate-800/80 flex flex-col justify-between">
+          <div className="bg-slate-50/80 dark:bg-slate-900/60 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold text-indigo-300 uppercase tracking-wider mb-3">
-                <Briefcase className="w-4 h-4 text-cyan-400" />
+              <div className="flex items-center gap-2 text-xs font-bold text-indigo-600 dark:text-indigo-300 uppercase tracking-wider mb-3">
+                <Briefcase className="w-4 h-4 text-indigo-600 dark:text-cyan-400" />
                 Target Position &amp; Role Fit
               </div>
-              <ul className="space-y-2 text-xs text-slate-300">
+              <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                   <span><strong>Frontend Developer</strong> (React.js | TypeScript)</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                   <span><strong>AI Streaming UI Engineer</strong> (ReadableStream)</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                   <span><strong>Enterprise Platform Specialist</strong> (RBAC / 2GB Ingestion)</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                   <span><strong>Next.js &amp; Design Systems Engineer</strong></span>
                 </li>
               </ul>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-slate-800 text-[11px] font-mono text-slate-400 flex items-center justify-between">
+            <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] font-mono text-slate-500 dark:text-slate-400 flex items-center justify-between">
               <span>Experience:</span>
-              <span className="text-white font-bold">2.5+ Years Production</span>
+              <span className="text-slate-900 dark:text-white font-bold">{PORTFOLIO_DATA.personal.yearsOfExp} Years Production</span>
             </div>
           </div>
 
           {/* Column 2: Day-1 Value & Production Proof */}
-          <div className="bg-slate-900/60 p-5 rounded-2xl border border-slate-800/80 flex flex-col justify-between">
+          <div className="bg-slate-50/80 dark:bg-slate-900/60 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold text-indigo-300 uppercase tracking-wider mb-3">
-                <Zap className="w-4 h-4 text-amber-400" />
+              <div className="flex items-center gap-2 text-xs font-bold text-indigo-600 dark:text-indigo-300 uppercase tracking-wider mb-3">
+                <Zap className="w-4 h-4 text-amber-500 dark:text-amber-400" />
                 Proven Production Scale
               </div>
-              <div className="space-y-2.5 text-xs text-slate-300">
-                <div className="flex items-center justify-between bg-slate-950/60 p-2 rounded-xl border border-slate-800">
-                  <span className="text-slate-400">Current Role:</span>
-                  <span className="font-semibold text-white">Yokogawa India (Aug 2023 - Present)</span>
+              <div className="space-y-2.5 text-xs text-slate-700 dark:text-slate-300">
+                <div className="flex items-center justify-between bg-white dark:bg-slate-950/60 p-2 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                  <span className="text-slate-500 dark:text-slate-400">Current Role:</span>
+                  <span className="font-semibold text-slate-900 dark:text-white">Yokogawa India (Aug 2023 - Present)</span>
                 </div>
-                <div className="flex items-center justify-between bg-slate-950/60 p-2 rounded-xl border border-slate-800">
-                  <span className="text-slate-400">Active Users:</span>
-                  <span className="font-semibold text-cyan-300">5,000+ Enterprise / 3,000+ AI Chat</span>
+                <div className="flex items-center justify-between bg-white dark:bg-slate-950/60 p-2 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                  <span className="text-slate-500 dark:text-slate-400">Active Users:</span>
+                  <span className="font-semibold text-indigo-600 dark:text-cyan-300">5,000+ Enterprise / 3,000+ AI Chat</span>
                 </div>
-                <div className="flex items-center justify-between bg-slate-950/60 p-2 rounded-xl border border-slate-800">
-                  <span className="text-slate-400">Largest Ingestion:</span>
-                  <span className="font-semibold text-emerald-400">2GB Resumable Chunking</span>
+                <div className="flex items-center justify-between bg-white dark:bg-slate-950/60 p-2 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                  <span className="text-slate-500 dark:text-slate-400">Largest Ingestion:</span>
+                  <span className="font-semibold text-emerald-600 dark:text-emerald-400">2GB Resumable Chunking</span>
                 </div>
-                <div className="flex items-center justify-between bg-slate-950/60 p-2 rounded-xl border border-slate-800">
-                  <span className="text-slate-400">Education:</span>
-                  <span className="font-semibold text-white">B.Tech Computer Science (2023)</span>
+                <div className="flex items-center justify-between bg-white dark:bg-slate-950/60 p-2 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                  <span className="text-slate-500 dark:text-slate-400">Education:</span>
+                  <span className="font-semibold text-slate-900 dark:text-white">B.Tech Computer Science (2023)</span>
                 </div>
               </div>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-slate-800 text-[11px] font-mono text-slate-400 flex items-center justify-between">
+            <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] font-mono text-slate-500 dark:text-slate-400 flex items-center justify-between">
               <span>Ramp-up Time:</span>
-              <span className="text-emerald-400 font-bold">Zero Days (Immediate Impact)</span>
+              <span className="text-emerald-600 dark:text-emerald-400 font-bold">Zero Days (Immediate Impact)</span>
             </div>
           </div>
 
           {/* Column 3: Logistics, Availability & Fast Contact */}
-          <div className="bg-slate-900/60 p-5 rounded-2xl border border-slate-800/80 flex flex-col justify-between">
+          <div className="bg-slate-50/80 dark:bg-slate-900/60 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold text-indigo-300 uppercase tracking-wider mb-3">
-                <Clock className="w-4 h-4 text-emerald-400" />
+              <div className="flex items-center gap-2 text-xs font-bold text-indigo-600 dark:text-indigo-300 uppercase tracking-wider mb-3">
+                <Clock className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 Availability &amp; Direct Reach
               </div>
 
               <div className="space-y-2 text-xs">
-                <div className="flex items-center justify-between py-1 border-b border-slate-800/80">
-                  <span className="text-slate-400 flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-cyan-400" /> Location:
+                <div className="flex items-center justify-between py-1 border-b border-slate-200 dark:border-slate-800/80">
+                  <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-indigo-600 dark:text-cyan-400" /> Location:
                   </span>
-                  <span className="font-semibold text-white">Bangalore, India</span>
+                  <span className="font-semibold text-slate-900 dark:text-white">Bangalore, India</span>
                 </div>
 
-                <div className="flex items-center justify-between py-1 border-b border-slate-800/80">
-                  <span className="text-slate-400 flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-indigo-400" /> Notice Period:
+                <div className="flex items-center justify-between py-1 border-b border-slate-200 dark:border-slate-800/80">
+                  <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" /> Notice Period:
                   </span>
-                  <span className="font-semibold text-emerald-400">Serving / Immediate (30 Days)</span>
+                  <span className="font-semibold text-emerald-600 dark:text-emerald-400">Serving / Immediate (30 Days)</span>
                 </div>
 
-                <div className="flex items-center justify-between py-1 border-b border-slate-800/80">
-                  <span className="text-slate-400 flex items-center gap-1.5">
-                    <Building className="w-3.5 h-3.5 text-purple-400" /> Work Preference:
+                <div className="flex items-center justify-between py-1 border-b border-slate-200 dark:border-slate-800/80">
+                  <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                    <Building className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" /> Work Preference:
                   </span>
-                  <span className="font-semibold text-white">Hybrid / On-site / Remote</span>
+                  <span className="font-semibold text-slate-900 dark:text-white">Hybrid / On-site / Remote</span>
                 </div>
               </div>
             </div>
 
             {/* Direct Contact Shortcuts */}
-            <div className="mt-4 pt-3 border-t border-slate-800 flex items-center gap-2">
+            <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
               <a
                 href={PORTFOLIO_DATA.personal.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 py-1.5 px-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700/80 text-[11px] font-mono text-cyan-300 flex items-center justify-center gap-1.5 transition-colors"
+                className="flex-1 py-1.5 px-2.5 rounded-xl bg-white dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-[11px] font-mono text-indigo-600 dark:text-cyan-300 flex items-center justify-center gap-1.5 transition-colors shadow-sm"
               >
                 <LinkedinIcon className="w-3 h-3" />
                 LinkedIn
@@ -201,10 +196,10 @@ export default function RecruiterCheatSheet() {
 
               <button
                 onClick={handleCopyPhone}
-                className="flex-1 py-1.5 px-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700/80 text-[11px] font-mono text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="flex-1 py-1.5 px-2.5 rounded-xl bg-white dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-[11px] font-mono text-slate-800 dark:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-sm"
                 title="Click to copy phone number"
               >
-                <Phone className="w-3 h-3 text-emerald-400" />
+                <Phone className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                 {copiedPhone ? "Copied!" : "Call / WA"}
               </button>
             </div>

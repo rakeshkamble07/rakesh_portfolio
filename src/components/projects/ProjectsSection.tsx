@@ -8,6 +8,7 @@ import {
   ArrowRight,
   Info,
 } from "lucide-react";
+import { TechIcon } from "../ui/TechIcon";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
 import { usePortfolioTheme } from "../ui/ThemeContext";
 import { sounds } from "../ui/SoundEffects";
@@ -44,7 +45,7 @@ export default function ProjectsSection() {
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono mb-4"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-cyan-500/10 border border-indigo-200 dark:border-cyan-500/30 text-indigo-700 dark:text-cyan-400 text-xs font-mono mb-4"
         >
           <Layers className="w-3.5 h-3.5" />
           <span>Production Projects &amp; Architectures</span>
@@ -54,7 +55,7 @@ export default function ProjectsSection() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight"
+          className="text-3xl sm:text-5xl font-extrabold text-slate-950 dark:text-white tracking-tight"
         >
           Built for <span className="text-gradient">Scale, Speed &amp; Reliability</span>
         </motion.h2>
@@ -63,7 +64,7 @@ export default function ProjectsSection() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-slate-400 text-sm sm:text-base mt-4"
+          className="text-slate-700 dark:text-slate-300 text-sm sm:text-base mt-4 font-normal"
         >
           Real-world enterprise systems, real-time AI streaming pipelines, and high-density virtualized data explorers.
         </motion.p>
@@ -78,10 +79,10 @@ export default function ProjectsSection() {
               sounds.playClick();
               setActiveFilter(cat);
             }}
-            className={`px-4 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer ${
+            className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
               activeFilter === cat
-                ? "bg-indigo-600 text-white font-semibold shadow-[0_0_15px_rgba(99,102,241,0.35)] border border-indigo-400/40"
-                : "bg-slate-900/60 border border-slate-800 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+                ? "bg-indigo-600 text-white shadow-md dark:shadow-[0_0_15px_rgba(99,102,241,0.35)] border border-indigo-400/40"
+                : "bg-white dark:bg-slate-900/60 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-950 dark:hover:text-slate-200 shadow-sm"
             }`}
           >
             {cat}
@@ -100,33 +101,26 @@ export default function ProjectsSection() {
             transition={{ duration: 0.5, delay: idx * 0.1 }}
           >
             <SpotlightCard
-              spotlightColor={
-                project.category === "AI & Real-time"
-                  ? "rgba(6, 182, 212, 0.28)"
-                  : project.category === "Enterprise"
-                  ? "rgba(168, 85, 247, 0.28)"
-                  : "rgba(99, 102, 241, 0.28)"
-              }
               className="h-full flex flex-col justify-between group"
             >
               <div>
                 {/* Card Header */}
                 <div className="flex items-center justify-between gap-3 mb-4">
-                  <span className="px-3 py-1 rounded-full text-xs font-mono bg-indigo-500/10 text-indigo-300 border border-indigo-500/30">
+                  <span className="px-3 py-1 rounded-full text-xs font-mono bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30 font-semibold">
                     {project.category}
                   </span>
                   {project.featured && (
-                    <span className="flex items-center gap-1 text-[11px] font-mono text-cyan-300 bg-cyan-500/10 px-2.5 py-0.5 rounded-full border border-cyan-500/30">
+                    <span className="flex items-center gap-1 text-[11px] font-mono text-cyan-800 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-500/10 px-2.5 py-0.5 rounded-full border border-cyan-300 dark:border-cyan-500/30 font-medium">
                       <Sparkles className="w-3 h-3" /> Featured Production
                     </span>
                   )}
                 </div>
 
                 {/* Title & Tagline */}
-                <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors">
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-950 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-cyan-300 transition-colors">
                   {project.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-2 leading-relaxed font-normal">
                   {project.tagline}
                 </p>
 
@@ -135,12 +129,12 @@ export default function ProjectsSection() {
                   {project.impactMetrics.map((m, mIdx) => (
                     <div
                       key={mIdx}
-                      className="bg-slate-900/80 p-2.5 rounded-xl border border-slate-800/80 text-center"
+                      className="bg-slate-50 dark:bg-slate-900/80 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800/80 text-center shadow-sm"
                     >
-                      <div className="text-base sm:text-lg font-bold font-mono text-cyan-300">
+                      <div className="text-base sm:text-lg font-bold font-mono text-indigo-700 dark:text-cyan-300">
                         <AnimatedCounter value={m.value} duration={1200} />
                       </div>
-                      <div className="text-[10px] text-slate-400 font-mono truncate">{m.label}</div>
+                      <div className="text-[10px] text-slate-600 dark:text-slate-400 font-mono truncate font-medium">{m.label}</div>
                     </div>
                   ))}
                 </div>
@@ -148,8 +142,8 @@ export default function ProjectsSection() {
                 {/* Key Architecture Bullets */}
                 <div className="space-y-2 mb-6">
                   {project.bulletPoints.slice(0, 2).map((bp, bpIdx) => (
-                    <div key={bpIdx} className="flex items-start gap-2 text-xs text-slate-300">
-                      <span className="text-cyan-400 font-bold">•</span>
+                    <div key={bpIdx} className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300 font-normal">
+                      <span className="text-indigo-600 dark:text-cyan-400 font-bold">•</span>
                       <span className="line-clamp-2">{bp}</span>
                     </div>
                   ))}
@@ -159,12 +153,13 @@ export default function ProjectsSection() {
               {/* Bottom Actions & Stack */}
               <div>
                 {/* Tech Stack Pills */}
-                <div className="flex flex-wrap gap-1.5 pt-4 mb-5 border-t border-slate-800/80">
+                <div className="flex flex-wrap gap-1.5 pt-4 mb-5 border-t border-slate-200 dark:border-slate-800/80">
                   {project.techStack.map((t, tIdx) => (
                     <span
                       key={tIdx}
-                      className="px-2.5 py-0.5 rounded-lg text-[11px] font-mono bg-slate-900 text-slate-400 border border-slate-800"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-400 border border-slate-200 dark:border-slate-800 font-medium"
                     >
+                      <TechIcon name={t} className="w-3 h-3 shrink-0" />
                       {t}
                     </span>
                   ))}
@@ -174,16 +169,16 @@ export default function ProjectsSection() {
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                   <button
                     onClick={() => handleOpenModal(project.id)}
-                    className="flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white hover:underline transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-300 hover:text-indigo-700 dark:hover:text-white hover:underline transition-colors cursor-pointer"
                   >
-                    <Info className="w-4 h-4 text-indigo-400" />
+                    <Info className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                     <span>Architecture Deep-Dive</span>
                   </button>
 
                   {project.demoType && (
                     <button
                       onClick={handleScrollToDemos}
-                      className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-[0_0_12px_rgba(99,102,241,0.3)] transition-all active:scale-95 cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm dark:shadow-[0_0_12px_rgba(99,102,241,0.3)] transition-all active:scale-95 cursor-pointer"
                     >
                       <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
                       <span>Try Demo</span>
