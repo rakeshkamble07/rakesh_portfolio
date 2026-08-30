@@ -29,7 +29,7 @@ export default function Footer() {
             <span className="font-bold text-slate-900 dark:text-slate-200 text-sm">{PORTFOLIO_DATA.personal.name}</span>
           </div>
           <p className="text-slate-500 dark:text-slate-400 text-[11px]">
-            Frontend Developer – React.js | TypeScript | Next.js
+            Full Stack Developer – React.js | TypeScript | Python | FastAPI | Django
           </p>
         </div>
 

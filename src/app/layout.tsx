@@ -19,26 +19,30 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Rakesh Kamble | Frontend Developer – React.js | TypeScript",
+  title: "Rakesh Kamble | Full Stack Developer – React.js | TypeScript | Python",
   description:
-    "Portfolio of Rakesh Kamble, Frontend Developer with 2.5+ years experience building scalable enterprise RBAC platforms, AI chat streaming interfaces, and high-performance React/Next.js architectures.",
+    "Portfolio of Rakesh Kamble, Full Stack Developer with 3 years of experience building scalable enterprise applications using React.js, TypeScript, Python, Django, and FastAPI. Experienced in REST APIs, Microservices, RBAC, PostgreSQL, Azure, Docker, and RAG/GenAI pipelines.",
   keywords: [
     "Rakesh Kamble",
-    "Frontend Developer",
+    "Full Stack Developer",
     "React.js Developer",
     "TypeScript Developer",
-    "Next.js Developer",
-    "Redux Toolkit",
-    "AI Streaming UI",
-    "RBAC Architecture",
-    "Bangalore Frontend Developer",
+    "Python Developer",
+    "FastAPI Developer",
+    "Django Developer",
+    "PostgreSQL",
+    "Azure OpenAI",
+    "RAG Pipeline",
+    "Docker & Kubernetes",
+    "Microservices",
+    "Bangalore Full Stack Developer",
     "Yokogawa",
   ],
   authors: [{ name: "Rakesh Kamble" }],
   openGraph: {
-    title: "Rakesh Kamble | Frontend Developer – React.js | TypeScript",
+    title: "Rakesh Kamble | Full Stack Developer – React.js | Python | TypeScript",
     description:
-      "Crafting high-performance enterprise UIs & AI-powered real-time streaming experiences. 2.5+ years experience at Yokogawa India Limited.",
+      "Building scalable enterprise platforms, RAG AI pipelines & high-performance full-stack systems. 3 years experience at Yokogawa India Limited.",
     url: "https://rakeshkamble.dev",
     siteName: "Rakesh Kamble Portfolio",
     locale: "en_US",
@@ -46,9 +50,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rakesh Kamble | Frontend Developer – React.js | TypeScript",
+    title: "Rakesh Kamble | Full Stack Developer – React.js | TypeScript | Python",
     description:
-      "Crafting high-performance enterprise UIs & AI-powered real-time streaming experiences.",
+      "Building scalable enterprise platforms, RAG AI pipelines & high-performance full-stack systems.",
   },
 };
 

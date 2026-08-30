@@ -12,6 +12,7 @@ import {
   MapPin,
   Building2,
   GraduationCap,
+  FolderGit2,
 } from "lucide-react";
 import { LinkedinIcon } from "../ui/Icons";
 import { usePortfolioTheme } from "../ui/ThemeContext";
@@ -34,32 +35,50 @@ export default function ResumeModal() {
     const textResume = `
 ${PORTFOLIO_DATA.personal.name}
 ${PORTFOLIO_DATA.personal.role}
-Email: ${PORTFOLIO_DATA.personal.email} | Phone: ${PORTFOLIO_DATA.personal.phone}
-Location: ${PORTFOLIO_DATA.personal.location} | LinkedIn: ${PORTFOLIO_DATA.personal.linkedin}
+Phone: ${PORTFOLIO_DATA.personal.phone} | Email: ${PORTFOLIO_DATA.personal.email} | LinkedIn: ${PORTFOLIO_DATA.personal.linkedin} | Location: ${PORTFOLIO_DATA.personal.location}
 
-PROFESSIONAL SUMMARY
+OVERVIEW
 ${PORTFOLIO_DATA.personal.bio}
 
 TECHNICAL SKILLS
-• Frontend: React.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Next.js
-• State Management: Redux Toolkit, RTK Query, React Context API
-• Styling & UI: Tailwind CSS, SCSS, Material UI, Framer Motion
-• API & Data: REST APIs, Axios, Fetch API, Streaming APIs (ReadableStream), JSON
-• Performance Optimization: Code Splitting, Lazy Loading, Memoization (React.memo, useMemo, useCallback), Virtualized Lists, Debouncing & Throttling
-• Architecture: Component-Based Architecture, Reusable Components, Clean Code, RBAC
-• Cloud & DevOps: Azure App Service, CI/CD Pipelines, Git, GitHub, Postman, Figma
-• Testing: Unit Testing, Jest, React Testing Library (RTL)
+• Programming Languages: JavaScript, TypeScript, Python, SQL, HTML5, CSS3
+• Frontend Development: React.js, Next.js, Redux Toolkit, RTK Query, Tailwind CSS, SCSS, Material UI, Responsive Design
+• Backend & Frameworks: FastAPI, Django, REST API, WebSockets, Microservices, API Gateway, JWT, OAuth 2.0, Swagger
+• AI & GenAI: Generative AI, RAG, LLM Integration, AI Agents / Agentic AI, Vector Embeddings, Prompt Engineering, AI Chat Applications
+• Databases & Messaging: PostgreSQL, Azure SQL, MongoDB
+• Cloud & DevOps: Microsoft Azure, Docker, Kubernetes, CI/CD, Azure DevOps, Git, Environment Management
+• Software Engineering & Practices: System Design, Secure Coding, Requirement Analysis, Requirements Analysis & Traceability, Effort Estimation, Software Metrics, Technical Documentation, Agile, Scrum
+• Tools & Methodologies: Git, Jest, React Testing Library, Postman, VS Code, Figma
 
-PROFESSIONAL EXPERIENCE
-Yokogawa India Limited | Frontend Developer (React.js)
-Aug 2023 – Present | Bangalore
-• Enterprise Role-Based Management Platform (5,000+ active users): Dynamic RBAC UI rendering, token authentication, OTP validation, and 2GB large file upload chunking.
-• AI-Powered Chat & Admin Analytics Platform (3,000+ active users): ChatGPT-like token streaming using Fetch/ReadableStream, sub-100ms latency, prompt engineering, and 500MB doc summarization.
-• Performance & Architecture: Reduced bundle size by 40% using code splitting, lazy loading, and virtualized scrolling.
+EXPERIENCE
+Full Stack Developer (React.js, Python) | Aug 2023 – Present
+Yokogawa India Limited | Bangalore, India
+– Built scalable enterprise applications using React.js, TypeScript, Python, and Django for 8,000+ users using REST APIs.
+– Developed RAG-based AI features using Python, vector embeddings, and semantic search for document search and automated insights.
+– Implemented RBAC, JWT authentication, and OTP-based secure login for role-based enterprise workflows.
+– Improved PostgreSQL and Azure SQL performance through indexing and query optimization, reducing database load by 40%.
+– Developed microservices, API Gateway integrations, and Swagger-documented REST APIs for user management, document processing, and analytics.
+– Improved frontend performance by 35% using code splitting, lazy loading, memoization, and virtualization for 100K+ records.
+– Built reusable components, cutting UI dev time by 30%; wrote unit tests with Jest and React Testing Library (80%+ coverage).
+– Deployed applications using Azure, Docker, Kubernetes, and CI/CD, while collaborating with clients on requirements, system design, and delivery.
+– Communicated directly with clients and stakeholders for requirement gathering, system design, and feature delivery in Agile/Scrum.
+
+PROJECTS
+Enterprise Role-Based Management Platform | React.js, TypeScript, Redux Toolkit, PostgreSQL, Azure SQL, Microservices
+– Built scalable React.js applications for 5,000+ users, covering user management, approvals, events, and document workflows.
+– Developed 2GB chunked & resumable file uploads with progress tracking.
+– Built real-time analytics dashboards and integrated REST APIs with backend microservices.
+– Implemented Azure DevOps CI/CD and Docker-based frontend deployment.
+
+AI-Powered Chat & Admin Analytics Platform (RAG Pipeline) | React.js, Python, Django, RAG, Azure OpenAI, PostgreSQL
+– Built real-time AI chat application using React.js, RAG, and Azure OpenAI for 3,000+ users.
+– Developed ChatGPT-like streaming UI using Fetch API and WebSockets.
+– Integrated RAG, vector embeddings, semantic search, and PostgreSQL for contextual AI responses.
+– Built real-time admin analytics dashboards and microservice API integrations.
 
 EDUCATION
-Bachelor of Technology in Computer Science
-Dayananda Sagar University (07/2019 – 07/2023) | Bangalore
+Bachelor of Technology in Computer Science (07/2019 – 07/2023)
+Dayananda Sagar University | Bangalore, India
     `.trim();
 
     navigator.clipboard.writeText(textResume);
@@ -84,7 +103,7 @@ Dayananda Sagar University (07/2019 – 07/2023) | Bangalore
                   📄 ATS-Formatted Resume
                 </span>
                 <span className="text-xs text-slate-500 dark:text-slate-400 font-mono hidden sm:inline">
-                  (Rakesh Kamble - React.js / TypeScript)
+                  (Rakesh Kamble - Full Stack Developer)
                 </span>
               </div>
 
@@ -133,11 +152,16 @@ Dayananda Sagar University (07/2019 – 07/2023) | Bangalore
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                   {PORTFOLIO_DATA.personal.name}
                 </h1>
-                <p className="text-sm font-semibold text-indigo-600 dark:text-cyan-300 mt-1 font-mono">
+                <p className="text-sm font-bold text-indigo-600 dark:text-cyan-300 mt-1 font-mono">
                   {PORTFOLIO_DATA.personal.role}
                 </p>
 
                 <div className="flex flex-wrap items-center justify-center gap-3 mt-3 text-xs text-slate-600 dark:text-slate-400 font-mono">
+                  <span className="flex items-center gap-1">
+                    <Phone className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                    {PORTFOLIO_DATA.personal.phone}
+                  </span>
+                  <span>•</span>
                   <a
                     href={`mailto:${PORTFOLIO_DATA.personal.email}`}
                     className="flex items-center gap-1 text-slate-700 dark:text-slate-300 hover:underline"
@@ -146,16 +170,6 @@ Dayananda Sagar University (07/2019 – 07/2023) | Bangalore
                     {PORTFOLIO_DATA.personal.email}
                   </a>
                   <span>•</span>
-                  <span className="flex items-center gap-1">
-                    <Phone className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                    {PORTFOLIO_DATA.personal.phone}
-                  </span>
-                  <span>•</span>
-                  <span className="flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                    {PORTFOLIO_DATA.personal.location}
-                  </span>
-                  <span>•</span>
                   <a
                     href={PORTFOLIO_DATA.personal.linkedin}
                     target="_blank"
@@ -163,15 +177,20 @@ Dayananda Sagar University (07/2019 – 07/2023) | Bangalore
                     className="flex items-center gap-1 text-indigo-600 dark:text-indigo-400 hover:underline"
                   >
                     <LinkedinIcon className="w-3.5 h-3.5" />
-                    LinkedIn Profile
+                    LinkedIn
                   </a>
+                  <span>•</span>
+                  <span className="flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                    {PORTFOLIO_DATA.personal.location}
+                  </span>
                 </div>
               </div>
 
-              {/* Summary */}
+              {/* Overview */}
               <div>
                 <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-1 mb-2">
-                  Professional Summary
+                  Overview
                 </h2>
                 <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-xs sm:text-sm">
                   {PORTFOLIO_DATA.personal.bio}
@@ -185,22 +204,28 @@ Dayananda Sagar University (07/2019 – 07/2023) | Bangalore
                 </h2>
                 <div className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
                   <p>
-                    <strong className="text-slate-900 dark:text-white">Frontend:</strong> React.js, Next.js (App Router), TypeScript, JavaScript (ES6+), HTML5, CSS3
+                    <strong className="text-slate-900 dark:text-white">Programming Languages:</strong> JavaScript, TypeScript, Python, SQL, HTML5, CSS3
                   </p>
                   <p>
-                    <strong className="text-slate-900 dark:text-white">State Management:</strong> Redux Toolkit, RTK Query, React Context API
+                    <strong className="text-slate-900 dark:text-white">Frontend Development:</strong> React.js, Next.js, Redux Toolkit, RTK Query, Tailwind CSS, SCSS, Material UI, Responsive Design
                   </p>
                   <p>
-                    <strong className="text-slate-900 dark:text-white">Styling &amp; UI:</strong> Tailwind CSS, SCSS, Material UI, Framer Motion, Glassmorphism
+                    <strong className="text-slate-900 dark:text-white">Backend &amp; Frameworks:</strong> FastAPI, Django, REST API, WebSockets, Microservices, API Gateway, JWT, OAuth 2.0, Swagger
                   </p>
                   <p>
-                    <strong className="text-slate-900 dark:text-white">API &amp; Data Handling:</strong> REST APIs, Axios, Fetch API, Streaming APIs (ReadableStream), JSON, Async/Await
+                    <strong className="text-slate-900 dark:text-white">AI &amp; GenAI:</strong> Generative AI, RAG, LLM Integration, AI Agents / Agentic AI, Vector Embeddings, Prompt Engineering, AI Chat Applications
                   </p>
                   <p>
-                    <strong className="text-slate-900 dark:text-white">Performance:</strong> Code Splitting, Lazy Loading, React.memo, useMemo, useCallback, Virtualized Lists
+                    <strong className="text-slate-900 dark:text-white">Databases &amp; Messaging:</strong> PostgreSQL, Azure SQL, MongoDB
                   </p>
                   <p>
-                    <strong className="text-slate-900 dark:text-white">Cloud &amp; Tooling:</strong> Azure App Service, CI/CD, Git, GitHub, Postman, Figma, Jest, RTL
+                    <strong className="text-slate-900 dark:text-white">Cloud &amp; DevOps:</strong> Microsoft Azure, Docker, Kubernetes, CI/CD, Azure DevOps, Git, Environment Management
+                  </p>
+                  <p>
+                    <strong className="text-slate-900 dark:text-white">Software Engineering &amp; Practices:</strong> System Design, Secure Coding, Requirement Analysis, Requirements Analysis &amp; Traceability, Effort Estimation, Software Metrics, Technical Documentation, Agile, Scrum
+                  </p>
+                  <p>
+                    <strong className="text-slate-900 dark:text-white">Tools &amp; Methodologies:</strong> Git, Jest, React Testing Library, Postman, VS Code, Figma
                   </p>
                 </div>
               </div>
@@ -208,14 +233,14 @@ Dayananda Sagar University (07/2019 – 07/2023) | Bangalore
               {/* Experience */}
               <div>
                 <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-1 mb-3">
-                  Professional Experience
+                  Experience
                 </h2>
                 {PORTFOLIO_DATA.experience.map((exp, idx) => (
                   <div key={idx} className="space-y-2 mb-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs sm:text-sm">
                       <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                         <Building2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                        {exp.company} — <span className="text-indigo-600 dark:text-cyan-300 font-semibold">{exp.role}</span>
+                        {exp.role} — <span className="text-indigo-600 dark:text-cyan-300 font-semibold">{exp.company}</span>
                       </div>
                       <span className="font-mono text-slate-500 dark:text-slate-400 text-xs">
                         {exp.period} | {exp.location}
@@ -229,6 +254,50 @@ Dayananda Sagar University (07/2019 – 07/2023) | Bangalore
                     </ul>
                   </div>
                 ))}
+              </div>
+
+              {/* Projects */}
+              <div>
+                <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-1 mb-3">
+                  Projects
+                </h2>
+                <div className="space-y-4">
+                  <div className="space-y-1.5">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs sm:text-sm">
+                      <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                        <FolderGit2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                        Enterprise Role-Based Management Platform
+                      </div>
+                      <span className="font-mono text-slate-500 dark:text-slate-400 text-[11px]">
+                        React.js, TypeScript, Redux Toolkit, PostgreSQL, Azure SQL, Microservices
+                      </span>
+                    </div>
+                    <ul className="list-disc list-inside space-y-1 text-xs text-slate-700 dark:text-slate-300 pl-1">
+                      <li>Built scalable React.js applications for 5,000+ users, covering user management, approvals, events, and document workflows.</li>
+                      <li>Developed 2GB chunked &amp; resumable file uploads with progress tracking.</li>
+                      <li>Built real-time analytics dashboards and integrated REST APIs with backend microservices.</li>
+                      <li>Implemented Azure DevOps CI/CD and Docker-based frontend deployment.</li>
+                    </ul>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs sm:text-sm">
+                      <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                        <FolderGit2 className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
+                        AI-Powered Chat &amp; Admin Analytics Platform (RAG Pipeline)
+                      </div>
+                      <span className="font-mono text-slate-500 dark:text-slate-400 text-[11px]">
+                        React.js, Python, Django, RAG, Azure OpenAI, PostgreSQL
+                      </span>
+                    </div>
+                    <ul className="list-disc list-inside space-y-1 text-xs text-slate-700 dark:text-slate-300 pl-1">
+                      <li>Built real-time AI chat application using React.js, RAG, and Azure OpenAI for 3,000+ users.</li>
+                      <li>Developed ChatGPT-like streaming UI using Fetch API and WebSockets.</li>
+                      <li>Integrated RAG, vector embeddings, semantic search, and PostgreSQL for contextual AI responses.</li>
+                      <li>Built real-time admin analytics dashboards and microservice API integrations.</li>
+                    </ul>
+                  </div>
+                </div>
               </div>
 
               {/* Education */}

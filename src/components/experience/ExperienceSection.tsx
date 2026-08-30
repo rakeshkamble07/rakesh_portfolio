@@ -46,7 +46,7 @@ export default function ExperienceSection() {
           viewport={{ once: true }}
           className="text-slate-700 dark:text-slate-400 text-sm sm:text-base mt-4 font-normal"
         >
-          Delivering enterprise-scale platforms with high reliability, performance optimization, and modern React architectures.
+          Building scalable enterprise applications for 8,000+ users using React.js, TypeScript, Python, Django, FastAPI, PostgreSQL, and RAG AI pipelines.
         </motion.p>
       </div>
 

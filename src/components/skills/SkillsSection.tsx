@@ -53,6 +53,8 @@ export default function SkillsSection() {
     Zap,
     Sparkles,
     Wrench,
+    Layers,
+    Server: Cpu,
   };
 
   const tabs = ["All", ...PORTFOLIO_DATA.skillCategories.map((c) => c.name)];
@@ -92,7 +94,7 @@ export default function SkillsSection() {
           viewport={{ once: true }}
           className="text-slate-700 dark:text-slate-400 text-sm sm:text-base mt-4 font-normal"
         >
-          {PORTFOLIO_DATA.personal.yearsOfExp} years of hands-on production engineering across React, TypeScript, state architectures, real-time streaming, and performance optimization.
+          {PORTFOLIO_DATA.personal.yearsOfExp} years of hands-on production engineering across React.js, TypeScript, Python, Django, FastAPI, RAG AI pipelines, PostgreSQL, and cloud DevOps.
         </motion.p>
 
         {/* Legend */}

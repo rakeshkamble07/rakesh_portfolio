@@ -31,9 +31,9 @@ export default function RecruiterCheatSheet() {
     setTimeout(() => setCopiedPhone(false), 2000);
   };
 
-  const emailSubject = encodeURIComponent("Interview Invitation - Frontend Developer Role (React / TypeScript)");
+  const emailSubject = encodeURIComponent("Interview Invitation - Full Stack Developer Role (React / Python / TypeScript)");
   const emailBody = encodeURIComponent(
-    `Hi Rakesh,\n\nWe came across your portfolio and were impressed with your work on enterprise RBAC platforms and AI streaming architectures at Yokogawa.\n\nWe would like to invite you for an introductory technical conversation for our Frontend Developer opening.\n\nBest regards,\n[Your Name / Company]`
+    `Hi Rakesh,\n\nWe came across your portfolio and were impressed with your 3 years of full-stack engineering experience building enterprise applications with React.js, TypeScript, Python, Django, FastAPI, and RAG pipelines at Yokogawa.\n\nWe would like to invite you for an introductory technical conversation for our Full Stack Developer position.\n\nBest regards,\n[Your Name / Company]`
   );
   const fastTrackMailto = `mailto:${PORTFOLIO_DATA.personal.email}?subject=${emailSubject}&body=${emailBody}`;
 
@@ -54,7 +54,7 @@ export default function RecruiterCheatSheet() {
               Candidate Executive Summary
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-              Everything hiring teams need to evaluate Rakesh Kamble for Senior / Mid Frontend positions in 30 seconds.
+              Everything hiring teams need to evaluate Rakesh Kamble for Full Stack Developer &amp; Senior Software Engineering positions in 30 seconds.
             </p>
           </div>
 
@@ -94,19 +94,19 @@ export default function RecruiterCheatSheet() {
               <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                  <span><strong>Frontend Developer</strong> (React.js | TypeScript)</span>
+                  <span><strong>Full Stack Developer</strong> (React.js | TypeScript | Python)</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                  <span><strong>AI Streaming UI Engineer</strong> (ReadableStream)</span>
+                  <span><strong>Backend &amp; API Engineer</strong> (FastAPI | Django | REST)</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                  <span><strong>Enterprise Platform Specialist</strong> (RBAC / 2GB Ingestion)</span>
+                  <span><strong>GenAI &amp; RAG Pipeline Engineer</strong> (Azure OpenAI)</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                  <span><strong>Next.js &amp; Design Systems Engineer</strong></span>
+                  <span><strong>Enterprise Architect</strong> (PostgreSQL | Docker | Azure CI/CD)</span>
                 </li>
               </ul>
             </div>
@@ -130,12 +130,12 @@ export default function RecruiterCheatSheet() {
                   <span className="font-semibold text-slate-900 dark:text-white">Yokogawa India (Aug 2023 - Present)</span>
                 </div>
                 <div className="flex items-center justify-between bg-white dark:bg-slate-950/60 p-2 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                  <span className="text-slate-500 dark:text-slate-400">Active Users:</span>
-                  <span className="font-semibold text-indigo-600 dark:text-cyan-300">5,000+ Enterprise / 3,000+ AI Chat</span>
+                  <span className="text-slate-500 dark:text-slate-400">Users Served:</span>
+                  <span className="font-semibold text-indigo-600 dark:text-cyan-300">8,000+ Enterprise / 3,000+ AI Chat</span>
                 </div>
                 <div className="flex items-center justify-between bg-white dark:bg-slate-950/60 p-2 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                  <span className="text-slate-500 dark:text-slate-400">Largest Ingestion:</span>
-                  <span className="font-semibold text-emerald-600 dark:text-emerald-400">2GB Resumable Chunking</span>
+                  <span className="text-slate-500 dark:text-slate-400">DB Optimization:</span>
+                  <span className="font-semibold text-emerald-600 dark:text-emerald-400">40% Database Load Reduction</span>
                 </div>
                 <div className="flex items-center justify-between bg-white dark:bg-slate-950/60 p-2 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
                   <span className="text-slate-500 dark:text-slate-400">Education:</span>
@@ -163,7 +163,7 @@ export default function RecruiterCheatSheet() {
                   <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5 text-indigo-600 dark:text-cyan-400" /> Location:
                   </span>
-                  <span className="font-semibold text-slate-900 dark:text-white">Bangalore, India</span>
+                  <span className="font-semibold text-slate-900 dark:text-white">{PORTFOLIO_DATA.personal.location}</span>
                 </div>
 
                 <div className="flex items-center justify-between py-1 border-b border-slate-200 dark:border-slate-800/80">

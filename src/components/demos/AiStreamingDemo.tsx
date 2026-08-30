@@ -28,57 +28,74 @@ interface PresetPrompt {
 
 const PRESETS: PresetPrompt[] = [
   {
-    id: "perf",
-    title: "40% Bundle & Render Optimization",
-    query: "How did Rakesh Kamble achieve 40% bundle reduction and 60 FPS rendering at Yokogawa?",
-    tags: ["React.memo", "Code Splitting", "Virtualization"],
-    response: `At Yokogawa India Limited, Rakesh executed a structured 3-phase optimization architecture:
+    id: "rag",
+    title: "Python RAG Pipeline & Vector Search",
+    query: "Explain the RAG pipeline, vector embeddings, and PostgreSQL architecture for the AI Platform.",
+    tags: ["Python", "RAG", "Azure OpenAI", "Vector Embeddings", "PostgreSQL"],
+    response: `The Enterprise RAG & Contextual Intelligence Platform was built with Python, Azure OpenAI, and PostgreSQL:
 
-1. Code Splitting & Dynamic Imports:
-   • Refactored monolithic route chunks using React.lazy() and Suspense boundaries.
-   • Segregated heavy administrative dashboards, PDF rendering engines, and chart libraries into on-demand asynchronously loaded bundles, slashing initial bundle size by 40%.
+1. Document Ingestion & Chunking:
+   • Enterprise documents (PDFs, DOCs, technical manuals) are ingested and partitioned into semantically coherent chunks using sliding-window chunking algorithms.
 
-2. Virtualized Scrolling (Large Datasets):
-   • Implemented custom DOM windowing for high-density tables rendering 50,000+ records, calculating viewport offsets and maintaining a lightweight DOM of only ~25 active nodes at 60 FPS.
+2. Vector Embeddings & Similarity Search:
+   • High-dimensional embeddings are generated via Azure OpenAI embedding models and stored in PostgreSQL with pgvector indexing.
+   • Semantic queries utilize cosine similarity and HNSW indexing for sub-10ms nearest-neighbor retrieval.
 
-3. Render Profiling & Memoization:
-   • Profiled React component trees with React DevTools Profiler to eliminate unnecessary re-renders across high-frequency streaming inputs.
-   • Applied strategic React.memo, useMemo for complex sorting algorithms, and useCallback for stable callback references.`,
+3. Context Augmentation & Prompt Engineering:
+   • Relevant document chunks are injected into structured prompt templates with strict system guardrails to eliminate hallucinations.
+   • Streamed directly to the client UI using WebSockets and Fetch ReadableStream for instantaneous token-by-token synthesis.`,
   },
   {
-    id: "stream",
-    title: "ReadableStream & AI Token Architecture",
-    query: "Explain the frontend architecture for the real-time AI chat platform serving 3,000+ users.",
-    tags: ["ReadableStream", "SSE", "Sub-100ms TTFT"],
-    response: `The real-time AI Chat Platform was engineered with low-latency streaming and high resiliency:
+    id: "microservices",
+    title: "FastAPI, Django & 40% DB Optimization",
+    query: "How did Rakesh build backend microservices and reduce database load by 40%?",
+    tags: ["FastAPI", "Django", "PostgreSQL", "Query Tuning", "Docker"],
+    response: `The backend ecosystem was engineered for high concurrency and rock-solid reliability:
 
-• Streaming API Pipeline:
-  Utilized the native Fetch API with \`response.body.getReader()\` to consume server-sent events (SSE) over ReadableStream.
+1. Asynchronous Microservices & REST APIs:
+   • Developed asynchronous microservice endpoints using FastAPI and Django for user management, document processing, and telemetry reporting.
+   • Documented all APIs with interactive OpenAPI / Swagger specifications for cross-team integration.
 
-• Chunk Buffer & UTF-8 Decoder:
-  Integrated a TextDecoder stream buffer to parse partial JSON chunk fragments, reconstructing tokens without dropping multibyte characters.
+2. 40% Database Performance Optimization:
+   • Profiled slow queries using EXPLAIN ANALYZE, eliminating sequential table scans on multi-million row datasets.
+   • Implemented composite B-tree indexes, partial indexes, and optimized relational joins across PostgreSQL and Azure SQL.
+   • Added connection pooling with asyncpg, cutting database CPU spikes and latency by 40%.
 
-• Non-Blocking State Updates:
-  Batched token flushes into React micro-tasks to prevent main-thread UI locking during high-frequency token bursts (>60 tokens/sec), sustaining a snappy Time-to-First-Token (TTFT) under 90ms.
-
-• Fault Recovery:
-  Built automatic stream reconnect logic with exponential backoff and localized cache persistence via Redux Toolkit.`,
+3. Containerization & DevOps:
+   • Containerized services with multi-stage Docker builds and deployed with Azure DevOps CI/CD pipelines to Microsoft Azure Kubernetes / App Services.`,
   },
   {
     id: "rbac",
     title: "2GB File Chunking & RBAC System",
     query: "How does the Enterprise RBAC platform handle 2GB file uploads and dynamic permissions?",
-    tags: ["RBAC", "Chunked Upload", "Web Workers"],
+    tags: ["RBAC", "Chunked Upload", "Web Workers", "Microservices"],
     response: `The Enterprise Role-Based Platform was designed for 5,000+ multi-department users:
 
-• Granular Permission Matrix:
-  Constructed a declarative permission engine (HOCs & \`usePermission\` hook) that dynamically evaluates user JWT claims and bitwise role masks, safely rendering or disabling UI components and action triggers.
+1. Granular Permission Matrix:
+   • Constructed a declarative permission engine (HOCs & \`usePermission\` hook) that dynamically evaluates user JWT claims and bitwise role masks, safely rendering or disabling UI components and action triggers.
 
-• 2GB Binary Chunking Engine:
-  Files up to 2GB are sliced into 5MB chunks on background Web Worker threads with SHA-256 integrity checksums.
+2. 2GB Binary Chunking Engine:
+   • Files up to 2GB are sliced into 5MB chunks on background Web Worker threads with SHA-256 integrity checksums.
 
-• Resumable Upload Orchestrator:
-  Maintains chunk manifests with pause/resume support, automatic retry on network drops, and real-time upload velocity tracking.`,
+3. Resumable Upload Orchestrator:
+   • Maintains chunk manifests with pause/resume support, automatic retry on network drops, and real-time upload velocity tracking.`,
+  },
+  {
+    id: "perf",
+    title: "Frontend 60 FPS Virtualization & Design System",
+    query: "How was frontend performance improved by 35% with 80%+ test coverage?",
+    tags: ["React.js", "Virtualization", "Jest / RTL", "Tailwind CSS"],
+    response: `At Yokogawa India Limited, Rakesh engineered high-performance frontend systems:
+
+1. Code Splitting & Dynamic Imports:
+   • Refactored monolithic route chunks using React.lazy() and Suspense boundaries, slashing initial bundle load times by 35%.
+
+2. Virtualized Scrolling (100K+ Records):
+   • Implemented DOM windowing for high-density tables rendering 100,000+ records, maintaining 60 FPS by rendering only visible rows.
+
+3. Reusable Components & 80%+ Test Coverage:
+   • Standardized a modular UI component system that cut dev time by 30%.
+   • Wrote comprehensive unit and integration test suites using Jest and React Testing Library (80%+ coverage).`,
   },
 ];
 
@@ -162,13 +179,23 @@ export default function AiStreamingDemo() {
     e.preventDefault();
     if (!customInput.trim()) return;
 
+    const queryLower = customInput.toLowerCase();
+    let techFocus = "React.js, TypeScript, Python, FastAPI, Django, and PostgreSQL";
+    if (queryLower.includes("rag") || queryLower.includes("ai") || queryLower.includes("embedding")) {
+      techFocus = "Python, RAG, Vector Embeddings, Azure OpenAI, and PostgreSQL";
+    } else if (queryLower.includes("backend") || queryLower.includes("api") || queryLower.includes("fastapi") || queryLower.includes("django")) {
+      techFocus = "FastAPI, Django, REST APIs, Microservices, and PostgreSQL Query Optimization";
+    } else if (queryLower.includes("database") || queryLower.includes("sql") || queryLower.includes("postgres")) {
+      techFocus = "PostgreSQL, Azure SQL, Indexing & Query Tuning (-40% DB load cut)";
+    }
+
     const simulatedAnswer = `Query: "${customInput}"
 
-Answer from Rakesh's Knowledge Base:
-• Technology Match: React.js, TypeScript, Next.js, Redux Toolkit, and Tailwind CSS.
-• Implementation Pattern: Built using high-performance component architecture with clean state separation.
-• Production Proof: Verified in enterprise systems supporting 5,000+ active users at Yokogawa India Limited.
-• Accessibility & Standards: 100% WCAG 2.1 AA compliant with comprehensive Jest/RTL coverage.`;
+Contextual Response from Rakesh's Engineering Portfolio:
+• Stack Match: ${techFocus}.
+• Architectural Pattern: Scalable enterprise design with clean separation of concerns, secure RBAC/JWT, and microservices.
+• Production Proof: Validated in enterprise applications serving 8,000+ users and 3,000+ AI chat users at Yokogawa India Limited.
+• Performance & Quality: 40% database load reduction, sub-90ms token latency, and 80%+ test coverage with Jest & React Testing Library.`;
 
     startStream(simulatedAnswer);
   };
@@ -420,7 +447,7 @@ Answer from Rakesh's Knowledge Base:
           type="text"
           value={customInput}
           onChange={(e) => setCustomInput(e.target.value)}
-          placeholder="Ask Rakesh's AI anything about React architecture, streaming, or experience..."
+          placeholder="Ask about Full Stack architecture, RAG pipelines, FastAPI, PostgreSQL, or system design..."
           className="flex-1 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-slate-800 text-xs sm:text-sm text-slate-900 dark:text-slate-200 focus:outline-none focus:border-indigo-500 shadow-sm"
         />
         <button

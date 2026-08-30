@@ -66,9 +66,13 @@ export default function ProjectModal() {
             {/* Impact Metrics Banner */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
               {project.impactMetrics.map((m, idx) => (
-                <div key={idx} className="bg-slate-50 dark:bg-slate-900/80 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                  <div className="text-xl font-bold font-mono text-indigo-600 dark:text-cyan-300">{m.value}</div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{m.label}</div>
+                <div
+                  key={idx}
+                  className="bg-slate-50 dark:bg-slate-900/80 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm min-w-0 overflow-hidden flex flex-col justify-center text-center"
+                  title={`${m.label}: ${m.value}`}
+                >
+                  <div className="text-base sm:text-lg font-bold font-mono text-indigo-600 dark:text-cyan-300 truncate leading-snug">{m.value}</div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate font-medium">{m.label}</div>
                 </div>
               ))}
             </div>

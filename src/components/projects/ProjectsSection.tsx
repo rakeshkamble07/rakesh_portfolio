@@ -19,7 +19,7 @@ export default function ProjectsSection() {
   const { setActiveProjectModalId } = usePortfolioTheme();
   const [activeFilter, setActiveFilter] = useState<string>("All");
 
-  const categories = ["All", "Enterprise", "AI & Real-time", "UI / Design System", "Performance"];
+  const categories = ["All", "Enterprise", "AI & Real-time", "Backend & Cloud", "Performance & UI"];
 
   const filteredProjects = PORTFOLIO_DATA.projects.filter((p) => {
     if (activeFilter !== "All" && p.category !== activeFilter) return false;
@@ -66,7 +66,7 @@ export default function ProjectsSection() {
           viewport={{ once: true }}
           className="text-slate-700 dark:text-slate-300 text-sm sm:text-base mt-4 font-normal"
         >
-          Real-world enterprise systems, real-time AI streaming pipelines, and high-density virtualized data explorers.
+          Enterprise full-stack platforms, real-time RAG AI streaming pipelines, asynchronous FastAPI/Django microservices, and 100K+ record virtualized telemetry explorers.
         </motion.p>
       </div>
 
@@ -129,12 +129,13 @@ export default function ProjectsSection() {
                   {project.impactMetrics.map((m, mIdx) => (
                     <div
                       key={mIdx}
-                      className="bg-slate-50 dark:bg-slate-900/80 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800/80 text-center shadow-sm"
+                      className="bg-slate-50 dark:bg-slate-900/80 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800/80 text-center shadow-sm min-w-0 overflow-hidden flex flex-col justify-center"
+                      title={`${m.label}: ${m.value}`}
                     >
-                      <div className="text-base sm:text-lg font-bold font-mono text-indigo-700 dark:text-cyan-300">
+                      <div className="text-sm sm:text-base font-bold font-mono text-indigo-700 dark:text-cyan-300 truncate leading-snug">
                         <AnimatedCounter value={m.value} duration={1200} />
                       </div>
-                      <div className="text-[10px] text-slate-600 dark:text-slate-400 font-mono truncate font-medium">{m.label}</div>
+                      <div className="text-[10px] text-slate-600 dark:text-slate-400 font-mono truncate font-medium mt-0.5">{m.label}</div>
                     </div>
                   ))}
                 </div>

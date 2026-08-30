@@ -11,6 +11,8 @@ import {
   ShieldCheck,
   Activity,
   Bot,
+  Server,
+  Database,
 } from "lucide-react";
 import { sounds } from "../ui/SoundEffects";
 
@@ -18,13 +20,14 @@ export default function TechSolarSystem() {
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
 
   const orbitNodes = [
-    { name: "React 19", icon: Code2, color: "text-cyan-600 dark:text-cyan-400", border: "border-cyan-500/40", angle: 0, radius: 125 },
-    { name: "TypeScript", icon: Cpu, color: "text-indigo-600 dark:text-indigo-400", border: "border-indigo-500/40", angle: 52, radius: 135 },
-    { name: "Next.js", icon: Layers, color: "text-slate-800 dark:text-slate-100", border: "border-slate-400/40", angle: 104, radius: 130 },
-    { name: "Streaming APIs", icon: Bot, color: "text-purple-600 dark:text-purple-400", border: "border-purple-500/40", angle: 156, radius: 140 },
-    { name: "Redux Toolkit", icon: Activity, color: "text-rose-600 dark:text-rose-400", border: "border-rose-500/40", angle: 208, radius: 125 },
-    { name: "RBAC", icon: ShieldCheck, color: "text-emerald-600 dark:text-emerald-400", border: "border-emerald-500/40", angle: 260, radius: 135 },
-    { name: "60 FPS", icon: Zap, color: "text-amber-600 dark:text-amber-400", border: "border-amber-500/40", angle: 312, radius: 130 },
+    { name: "React.js", icon: Code2, color: "text-cyan-600 dark:text-cyan-400", border: "border-cyan-500/40", angle: 0, radius: 125 },
+    { name: "TypeScript", icon: Cpu, color: "text-indigo-600 dark:text-indigo-400", border: "border-indigo-500/40", angle: 45, radius: 135 },
+    { name: "Python / FastAPI", icon: Server, color: "text-emerald-600 dark:text-emerald-400", border: "border-emerald-500/40", angle: 90, radius: 130 },
+    { name: "Django & REST", icon: Layers, color: "text-teal-600 dark:text-teal-400", border: "border-teal-500/40", angle: 135, radius: 140 },
+    { name: "RAG & GenAI", icon: Bot, color: "text-purple-600 dark:text-purple-400", border: "border-purple-500/40", angle: 180, radius: 125 },
+    { name: "PostgreSQL & SQL", icon: Database, color: "text-blue-600 dark:text-blue-400", border: "border-blue-500/40", angle: 225, radius: 135 },
+    { name: "Docker & Azure", icon: Zap, color: "text-sky-600 dark:text-sky-400", border: "border-sky-500/40", angle: 270, radius: 130 },
+    { name: "RBAC & Auth", icon: ShieldCheck, color: "text-rose-600 dark:text-rose-400", border: "border-rose-500/40", angle: 315, radius: 135 },
   ];
 
   return (
@@ -40,10 +43,10 @@ export default function TechSolarSystem() {
           <div className="w-full h-full bg-white/95 dark:bg-slate-950/95 rounded-[22px] backdrop-blur-xl flex flex-col items-center justify-center p-2 text-center shadow-inner">
             <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-indigo-600 dark:text-cyan-400 group-hover:scale-125 transition-transform" />
             <span className="text-[10px] sm:text-[11px] font-mono font-bold text-slate-900 dark:text-white mt-1">
-              Frontend Core
+              Full Stack Core
             </span>
             <span className="text-[8px] sm:text-[9px] font-mono text-indigo-600 dark:text-cyan-400 font-semibold">
-              3+ Yrs Prod
+              3 Yrs Prod
             </span>
           </div>
         </div>

@@ -86,7 +86,7 @@ export default function ContactSection() {
           viewport={{ once: true }}
           className="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-4"
         >
-          Open for full-time Frontend Developer, React/Next.js Engineer, and UI Architect opportunities.
+          Open for full-time Full Stack Developer, Senior Software Engineer, and AI/RAG Engineering opportunities.
         </motion.p>
       </div>
 
@@ -283,7 +283,7 @@ export default function ContactSection() {
                     type="text"
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    placeholder="Frontend Developer Opportunity / Interview Request"
+                    placeholder="Full Stack Developer Opportunity / Interview Request"
                     className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-900 dark:text-slate-200 focus:outline-none focus:border-indigo-500 transition-colors shadow-sm"
                   />
                 </div>

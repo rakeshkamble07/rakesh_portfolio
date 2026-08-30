@@ -28,11 +28,12 @@ export default function HeroSection() {
   const { setTerminalOpen, setResumeOpen } = usePortfolioTheme();
 
   const dynamicRoles = [
-    "Frontend Developer",
+    "Full Stack Developer",
     "React.js & TypeScript Specialist",
-    "AI Streaming UI Architect",
-    "Enterprise RBAC Engineer",
-    "Next.js & Performance Optimizer",
+    "Python, FastAPI & Django Engineer",
+    "RAG & Generative AI Architect",
+    "Microservices & PostgreSQL Specialist",
+    "Docker & Azure DevOps Engineer",
   ];
 
   const [roleIndex, setRoleIndex] = useState(0);

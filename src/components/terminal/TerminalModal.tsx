@@ -196,9 +196,10 @@ export default function TerminalModal() {
         output = (
           <div className="p-3 rounded-lg bg-indigo-950/40 border border-indigo-500/40 text-xs space-y-1.5 text-slate-200">
             <p className="text-cyan-300 font-bold">✨ Why hire Rakesh Kamble?</p>
-            <p>• {PORTFOLIO_DATA.personal.yearsOfExp} years building scalable React &amp; TypeScript systems for 5,000+ active enterprise users.</p>
-            <p>• Proven expertise in AI token streaming (ReadableStream) and complex RBAC architecture.</p>
-            <p>• Immediate impact in modern frontend stacks: Next.js, Redux Toolkit, Tailwind CSS, Jest/RTL.</p>
+            <p>• {PORTFOLIO_DATA.personal.yearsOfExp} years of enterprise full-stack experience (React.js, TypeScript, Python, Django, FastAPI, PostgreSQL) serving 8,000+ users.</p>
+            <p>• Hands-on expertise with RAG pipelines, vector embeddings, Azure OpenAI, and real-time streaming architectures.</p>
+            <p>• Proven backend &amp; DB performance optimization cutting database load by 40%.</p>
+            <p>• Production DevOps &amp; cloud deployment: Microsoft Azure, Docker, Kubernetes, CI/CD pipelines.</p>
             <p className="text-indigo-400 font-semibold pt-1">
               Ready to schedule an interview? Email directly at: {PORTFOLIO_DATA.personal.email}
             </p>

@@ -10,7 +10,8 @@ import {
   Zap,
   Bot,
   Layers,
-  Users,
+  Server,
+  Database,
 } from "lucide-react";
 import { sounds } from "../ui/SoundEffects";
 import SpotlightCard from "../ui/SpotlightCard";
@@ -25,63 +26,63 @@ interface FaqItem {
 
 const FAQS: FaqItem[] = [
   {
-    question: "How do you handle state architecture & performance for 5,000+ enterprise users?",
-    category: "Architecture & Scale",
-    icon: ShieldCheck,
+    question: "How do you architect scalable Full Stack systems for 8,000+ enterprise users?",
+    category: "Full Stack & Microservices",
+    icon: Server,
     answer:
-      "At Yokogawa, I architected state management using Redux Toolkit and RTK Query with normalized data slices. We segregated global auth/permissions from localized server cache. By implementing memoized selectors (Reselect) and preventing deep component prop drilling, we reduced unnecessary component re-renders by 35% and kept the main UI thread at 60 FPS.",
+      "At Yokogawa, I built scalable full-stack applications integrating React.js and TypeScript on the frontend with Python, Django, and FastAPI on the backend. We decoupled services via an API Gateway with Swagger-documented REST APIs and normalized Redux Toolkit slices with RTK Query caching. This reduced redundant requests, segregated permissions, and maintained sub-50ms API response latency.",
     keyTakeaways: [
-      "Normalized Redux slices with RTK Query automated caching",
-      "Reselect memoized selectors for zero redundant re-renders",
-      "Separation of global auth/RBAC from local transactional state",
+      "FastAPI & Django async microservices with OpenAPI / Swagger specs",
+      "Normalized Redux slices & RTK Query automated caching on frontend",
+      "API Gateway routing with centralized JWT / OTP authentication",
     ],
   },
   {
-    question: "How did you optimize token-by-token streaming for 3,000 AI chat users?",
-    category: "Real-time AI",
+    question: "How did you build and optimize the RAG pipeline and real-time streaming UI for 3,000 AI users?",
+    category: "RAG & Generative AI",
     icon: Bot,
     answer:
-      "Instead of traditional HTTP polling, I implemented a streaming UI architecture utilizing the Fetch ReadableStream API with text/event-stream UTF-8 chunk decoders. We engineered a backpressure throttling mechanism to batch micro-tokens during high throughput, reducing DOM reflows and slashing Time-to-First-Token (TTFT) by 40% for over 3,000 users.",
+      "I engineered an end-to-end RAG architecture in Python using vector embeddings and semantic search over PostgreSQL for contextual document intelligence. On the client side, I built a ChatGPT-like streaming UI using WebSockets and the native Fetch ReadableStream API with text/event-stream UTF-8 chunk decoders, slashing Time-to-First-Token (TTFT) and providing instant contextual answers.",
     keyTakeaways: [
-      "Native Fetch ReadableStream API with TextDecoder stream pipelining",
-      "Backpressure throttling to prevent DOM reflow thrashing",
-      "40% reduction in Time-to-First-Token (TTFT)",
+      "Python RAG pipeline with high-dimensional vector embeddings & semantic search",
+      "Fetch ReadableStream & WebSocket streaming for sub-90ms token delivery",
+      "Azure OpenAI integration with structured prompt engineering templates",
     ],
   },
   {
-    question: "How do you handle reliable 2GB chunked file uploads over unstable networks?",
-    category: "Performance & Reliability",
-    icon: Zap,
+    question: "How did you optimize PostgreSQL and Azure SQL performance by 40%?",
+    category: "Database & Performance",
+    icon: Database,
     answer:
-      "I engineered a multi-threaded upload pipeline using Dedicated Web Workers. The worker slices large 2GB binary files into 5MB chunks, computes cryptographic SHA-256 integrity hashes off the main thread, and transmits chunks sequentially with automatic exponential backoff retries upon network interruptions.",
+      "I conducted comprehensive query analysis using EXPLAIN ANALYZE to identify sequential scans, unindexed foreign key lookups, and expensive joins. By introducing composite B-tree and partial indexes, rewriting subqueries to CTEs, and implementing connection pooling with asyncpg, we reduced average query execution time and cut overall database CPU/memory load by 40%.",
     keyTakeaways: [
-      "Dedicated Web Worker offloading for zero UI freeze",
-      "SHA-256 cryptographic chunk checksum validation",
-      "Automatic resumable state persistence upon network reconnect",
+      "EXPLAIN ANALYZE profiling to eliminate high-cost table scans",
+      "Strategic composite & partial indexing on high-frequency filters",
+      "40% reduction in overall database CPU and memory load",
     ],
   },
   {
-    question: "How do you ensure accessibility (WCAG 2.1 AA) and cross-browser consistency?",
-    category: "Frontend Quality",
+    question: "How do you implement enterprise RBAC, JWT authentication, and OTP secure login?",
+    category: "Security & Auth",
+    icon: ShieldCheck,
+    answer:
+      "I built a unified authentication and authorization pipeline using short-lived JWT access tokens with secure refresh token rotation and multi-factor OTP verification. Role-based policies (Admin, Manager, Lead, Member, Auditor) are enforced at the API Gateway level before touching microservices, and mapped to dynamic route guards and element-level states in React.",
+    keyTakeaways: [
+      "Multi-tier RBAC enforced at API Gateway and UI route guards",
+      "Short-lived JWTs + secure token rotation & OTP login verification",
+      "Granular permission matrix evaluated with sub-15ms overhead",
+    ],
+  },
+  {
+    question: "How do you handle containerization, CI/CD, and client delivery in Agile/Scrum?",
+    category: "DevOps & Collaboration",
     icon: Layers,
     answer:
-      "Every component is built with semantic HTML5 elements, appropriate ARIA roles, full keyboard navigation traps for modals/drawers, and rigorous 4.5:1 color contrast ratios. We integrate automated axe-core accessibility audits in CI/CD and validate cross-browser behavior across Chrome, Firefox, Safari, and Edge.",
+      "I containerize frontend and backend microservices using multi-stage Docker builds to keep image sizes lean, orchestrated via Kubernetes and deployed with automated Azure DevOps CI/CD pipelines. I communicate directly with clients and stakeholders for requirement gathering, sprint grooming, and feature delivery in Agile/Scrum.",
     keyTakeaways: [
-      "WCAG 2.1 AA compliance with 4.5:1 contrast standards",
-      "Full keyboard navigation & Focus Trap modal handling",
-      "Automated axe-core regression checks in CI/CD pipeline",
-    ],
-  },
-  {
-    question: "How do you work with product managers, UX designers, and backend teams in Agile?",
-    category: "Collaboration",
-    icon: Users,
-    answer:
-      "I actively participate in sprint planning, architecture RFC reviews, and UX handoffs in Figma. I believe in establishing strict API contracts (OpenAPI / TypeScript interfaces) early to unblock parallel development and maintain weekly demo cadence for rapid feedback.",
-    keyTakeaways: [
-      "Early API contract alignment via TypeScript types",
-      "Figma design system token parity & semantic reuse",
-      "Proactive sprint velocity & cross-functional communication",
+      "Multi-stage Docker images & Kubernetes orchestration on Microsoft Azure",
+      "Automated Azure DevOps CI/CD pipelines for zero-downtime releases",
+      "Direct client requirement gathering & Agile/Scrum delivery",
     ],
   },
 ];
@@ -114,7 +115,7 @@ export default function InterviewFaqSection() {
           viewport={{ once: true }}
           className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight"
         >
-          Engineering <span className="text-gradient">Philosophy &amp; Answers</span>
+          Full Stack <span className="text-gradient">Philosophy &amp; Answers</span>
         </motion.h2>
 
         <motion.p
@@ -123,7 +124,7 @@ export default function InterviewFaqSection() {
           viewport={{ once: true }}
           className="text-slate-400 text-sm sm:text-base mt-4"
         >
-          Direct answers to technical screening and system design questions asked by engineering leads and CTOs.
+          Direct answers to system design, database optimization, RAG pipelines, and full-stack architecture questions asked by engineering leads and CTOs.
         </motion.p>
       </div>
 

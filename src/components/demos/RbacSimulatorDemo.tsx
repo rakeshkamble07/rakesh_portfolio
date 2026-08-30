@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { sounds } from "../ui/SoundEffects";
 
-type RoleType = "SUPER_ADMIN" | "DEPT_MANAGER" | "FRONTEND_DEV" | "AUDITOR_GUEST";
+type RoleType = "SUPER_ADMIN" | "DEPT_MANAGER" | "FULLSTACK_DEV" | "AUDITOR_GUEST";
 
 interface RoleConfig {
   id: RoleType;
@@ -67,13 +67,13 @@ const ROLES: RoleConfig[] = [
     },
   },
   {
-    id: "FRONTEND_DEV",
-    title: "Frontend Dev",
+    id: "FULLSTACK_DEV",
+    title: "Full Stack Dev",
     badgeColor: "bg-cyan-500/20 text-cyan-300 border-cyan-500/40",
-    description: "Can draft documents, trigger sandbox builds, and upload assets up to 250MB.",
+    description: "Can draft REST APIs, trigger sandbox builds, test microservices, and upload payloads up to 500MB.",
     permissions: {
       uploadLargeFiles: true,
-      maxUploadSizeGB: 0.25,
+      maxUploadSizeGB: 0.5,
       approveWorkflows: false,
       deleteRecords: false,
       viewAuditTelemetry: false,
